@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Report-Prüfungstrainer | Hanse-Schule Lübeck</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <a class="brand" href="#start" aria-label="Zur Startseite">
+        <img src="assets/hanseschule-logo.png" alt="Hanse-Schule Lübeck" />
+        <span>
+          <strong>Report-Prüfungstrainer</strong>
+          <small>Kauffrau/Kaufmann für Büromanagement</small>
+        </span>
+      </a>
+      <div class="copyright">© Steffen Kirchberg</div>
+    </header>
+
+    <main id="start">
+      <section class="hero-band">
+        <div class="hero-copy">
+          <p class="eyebrow">Mündliche Abschlussprüfung · Reportvariante</p>
+          <h1>Üben wie im Fachgespräch.</h1>
+          <p>
+            Lade deinen anonymisierten Report hoch, wähle die passende Wahlqualifikation aus und trainiere ein
+            realistisches Prüfungsgespräch entlang der IHK-Bewertungskriterien.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-link" href="#trainer">Training starten</a>
+            <a class="secondary-link" href="#datenschutz">Datenschutz-Hinweis</a>
+          </div>
+        </div>
+        <div class="hero-panel" aria-label="Ablauf des Trainings">
+          <div>
+            <span>1</span>
+            <strong>Wahlqualifikation wählen</strong>
+          </div>
+          <div>
+            <span>2</span>
+            <strong>Report hochladen</strong>
+          </div>
+          <div>
+            <span>3</span>
+            <strong>Analyse ansehen</strong>
+          </div>
+          <div>
+            <span>4</span>
+            <strong>Prüfungsgespräch üben</strong>
+          </div>
+        </div>
+      </section>
+
+      <section id="datenschutz" class="notice-band" aria-labelledby="privacy-title">
+        <div>
+          <p class="eyebrow">Wichtig vor dem Upload</p>
+          <h2 id="privacy-title">Keine vertraulichen Daten hochladen</h2>
+          <p>
+            Verwende nur anonymisierte Reports. Kundendaten, Personaldaten, interne Unternehmensdaten,
+            Zugangsdaten, Vertragsdetails oder andere vertrauliche Informationen müssen vor dem Upload entfernt
+            oder ersetzt werden. Die Datei wird nur in dieser Browser-Sitzung verarbeitet und nicht gespeichert.
+          </p>
+        </div>
+      </section>
+
+      <section id="trainer" class="trainer-grid">
+        <form class="setup-panel" id="setupForm">
+          <div class="section-heading">
+            <p class="eyebrow">Vorbereitung</p>
+            <h2>Report einlesen</h2>
+            <p>Wähle zuerst die Wahlqualifikation. Danach kann die App die Fragen fachlich enger zuschneiden.</p>
+          </div>
+
+          <label class="field-label" for="qualificationSelect">Wahlqualifikation</label>
+          <select id="qualificationSelect" required></select>
+
+          <div class="qualification-details" id="qualificationDetails" aria-live="polite"></div>
+
+          <label class="upload-box" for="reportFile">
+            <input id="reportFile" type="file" accept=".pdf,.docx,.txt,application/pdf,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+            <span>Datei auswählen</span>
+            <strong>PDF, DOCX oder TXT</strong>
+            <small>Der Text wird lokal im Browser ausgelesen.</small>
+          </label>
+
+          <div class="file-status" id="fileStatus" role="status">Noch kein Report geladen.</div>
+
+          <button class="primary-button" type="submit">Report analysieren</button>
+        </form>
+
+        <aside class="rubric-panel" aria-labelledby="rubric-title">
+          <div class="section-heading">
+            <p class="eyebrow">IHK-Bewertungsbogen</p>
+            <h2 id="rubric-title">Vier Prüfungsphasen</h2>
+          </div>
+          <div class="phase-list" id="phaseList"></div>
+        </aside>
+      </section>
+
+      <section class="analysis-section is-hidden" id="analysisSection" aria-labelledby="analysis-title">
+        <div class="section-heading">
+          <p class="eyebrow">Reportanalyse</p>
+          <h2 id="analysis-title">Was die App aus deinem Report erkannt hat</h2>
+          <p>Prüfe die Analyse kurz. Wenn ein Punkt fehlt, kannst du ihn im Gespräch besonders bewusst erklären.</p>
+        </div>
+        <div class="analysis-grid" id="analysisGrid"></div>
+        <div class="readiness-card" id="readinessCard"></div>
+        <button class="primary-button" id="startConversationButton" type="button">Prüfungsgespräch starten</button>
+      </section>
+
+      <section class="conversation-section is-hidden" id="conversationSection" aria-labelledby="conversation-title">
+        <div class="conversation-header">
+          <div>
+            <p class="eyebrow">Gesprächssimulation</p>
+            <h2 id="conversation-title">Fachgespräch</h2>
+          </div>
+          <div class="conversation-meta">
+            <span id="questionCounter">Frage 1</span>
+            <span id="currentPhaseBadge">Planung</span>
+          </div>
+        </div>
+
+        <div class="chat-window" id="chatWindow" aria-live="polite"></div>
+
+        <form class="answer-panel" id="answerForm">
+          <label for="answerInput">Deine Antwort</label>
+          <textarea id="answerInput" rows="5" placeholder="Antworte so, als säßest du im Prüfungsgespräch." required></textarea>
+          <div class="answer-actions">
+            <button class="secondary-button" id="finishConversationButton" type="button">Gespräch beenden</button>
+            <button class="primary-button" type="submit">Antwort senden</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="feedback-section is-hidden" id="feedbackSection" aria-labelledby="feedback-title">
+        <div class="section-heading">
+          <p class="eyebrow">Abschlussauswertung</p>
+          <h2 id="feedback-title">Feedback für die echte Prüfung</h2>
+        </div>
+        <div id="finalFeedback"></div>
+        <button class="secondary-button" id="restartButton" type="button">Neues Gespräch vorbereiten</button>
+      </section>
+    </main>
+
+    <script src="vendor/pako/pako_inflate.min.js"></script>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
